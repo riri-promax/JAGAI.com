@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAGAI - Keamanan Website UMKM</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#FFC700', // Kuning JAGAI
+                        dark: '#1A1A1A',
+                        light: '#FDFDFD'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAFAFA;
+            color: #1A1A1A;
+            overflow-x: hidden;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #FFC700;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #FFC700;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .btn-primary {
+            background-color: #FFC700;
+            color: #1A1A1A;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #E6B400;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 199, 0, 0.3);
+        }
+        
+        /* Custom shape background for Hero */
+        .hero-bg {
+            background: radial-gradient(circle at right center, rgba(255,199,0,0.1) 0%, rgba(250,250,250,1) 50%);
+        }
+
+        /* Modal Animation */
+        .modal-enter {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.3s ease-out;
+        }
+        .modal-enter-active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        /* Floating Animation for Hero Icons */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        .floating-delay {
+            animation: float 3s ease-in-out 1.5s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-40 top-0 bg-white shadow-sm py-4 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 lg:px-12 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved text-primary text-3xl"></i>
+                <span class="text-3xl font-extrabold tracking-tight">JAGAI</span>
+            </a>
+            
+            <div class="hidden md:flex items-center space-x-8 font-medium">
+                <a href="#beranda" class="nav-link text-dark">Beranda</a>
+                <a href="#layanan" class="nav-link text-dark">Layanan</a>
+                <a href="#harga" class="nav-link text-dark">Harga</a>
+                <a href="#tentang" class="nav-link text-dark">Tentang Kami</a>
+            </div>
+
+            <div class="hidden md:block">
+                <button onclick="openModal()" class="btn-primary font-bold py-2.5 px-6 rounded-full shadow-sm">
+                    Free Initial Scan
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-dark text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section (Beranda) -->
+    <section id="beranda" class="pt-32 pb-20 lg:pt-40 lg:pb-28 hero-bg relative">
+        <div class="container mx-auto px-6 lg:px-12 flex flex-col-reverse lg:flex-row items-center gap-12">
+            <!-- Text Content -->
+            <div class="w-full lg:w-1/2 flex flex-col items-start text-left space-y-6">
+                <div class="inline-block bg-yellow-100 text-yellow-800 font-bold px-4 py-1.5 rounded-full text-sm tracking-wide">
+                    FREE INITIAL SCAN
+                </div>
+                <h1 class="text-4xl lg:text-5xl xl:text-6xl font-extrabold leading-tight text-dark">
+                    Cek Keamanan <br> Website Kamu <br> <span class="text-primary">GRATIS!</span>
+                </h1>
+                <p class="text-gray-600 text-lg max-w-md">
+                    <span class="font-bold">JAGAI</span> membantu UMKM memastikan website aman dari virus, malware, dan celah keamanan.
+                </p>
+                
+                <ul class="space-y-3 text-gray-700 font-medium">
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-check-circle text-primary text-xl"></i> Tanpa biaya
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-check-circle text-primary text-xl"></i> Hasil cepat & mudah dipahami
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-check-circle text-primary text-xl"></i> 100% aman & rahasia
+                    </li>
+                </ul>
+
+                <div class="pt-4 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+                    <button onclick="openModal()" class="btn-primary w-full sm:w-auto text-lg font-bold py-3.5 px-8 rounded-xl shadow-lg">
+                        Scan Sekarang Gratis
+                    </button>
+                    <span class="text-sm text-gray-500 font-medium italic"><i class="fa-regular fa-clock mr-1"></i> Hanya butuh 1 menit!</span>
+                </div>
+            </div>
+
+            <!-- Image/Mockup Content -->
+            <div class="w-full lg:w-1/2 relative flex justify-center">
+                <!-- Floating Icons -->
+                <div class="absolute top-10 -left-6 bg-white p-3 rounded-full shadow-lg floating">
+                    <i class="fa-solid fa-bug text-dark text-2xl"></i>
+                </div>
+                <div class="absolute bottom-20 -right-6 bg-white p-3 rounded-full shadow-lg floating-delay">
+                    <i class="fa-solid fa-shield-check text-dark text-2xl"></i>
+                </div>
+                
+                <!-- Laptop Mockup -->
+                <div class="relative w-full max-w-lg">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Laptop" class="rounded-2xl shadow-2xl relative z-10 border-8 border-gray-800">
+                    <!-- Overlay Overlay Shield Center -->
+                    <div class="absolute inset-0 z-20 flex items-center justify-center bg-gray-900/40 rounded-xl">
+                        <i class="fa-solid fa-shield-halved text-primary text-8xl drop-shadow-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Tentang Kami / Privasi Section -->
+    <section id="tentang" class="py-20 bg-white">
+        <div class="container mx-auto px-6 lg:px-12 flex flex-col lg:flex-row items-center gap-16">
+            <div class="w-full lg:w-1/2">
+                <div class="relative rounded-2xl overflow-hidden shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Office space" class="w-full h-auto object-cover">
+                    <!-- Yellow accent box mimic -->
+                    <div class="absolute top-0 left-0 w-1/3 h-full bg-primary opacity-20 mix-blend-multiply"></div>
+                </div>
+            </div>
+            <div class="w-full lg:w-1/2 space-y-6">
+                <h2 class="text-3xl lg:text-4xl font-extrabold leading-tight text-dark">
+                    Privasi dan keamanan online dalam cakupan UMKM
+                </h2>
+                <div class="w-20 h-2 bg-primary rounded-full"></div>
+                <p class="text-gray-600 text-lg leading-relaxed">
+                    <span class="font-bold text-dark">JAGAI</span> hadir untuk menyederhanakan keamanan website agar dapat diakses oleh semua pelaku usaha, tanpa perlu pemahaman teknis yang rumit. Kami berkomitmen menghadirkan solusi yang transparan, mudah dipahami, dan relevan, sehingga setiap bisnis dapat menjaga keamanan digitalnya dengan lebih percaya diri dan efisien.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Tim Kami Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6 lg:px-12">
+            <h2 class="text-3xl font-extrabold text-center mb-16 text-dark">Tim Kami</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Team Member 1 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+                    <div class="w-full h-48 bg-gray-200 rounded-xl mb-6 flex items-center justify-center text-gray-400 overflow-hidden">
+                        <i class="fa-regular fa-image text-5xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-dark">Adam Shaadiq Taufik</h3>
+                    <p class="text-primary font-semibold text-sm mb-3">Security Analyst</p>
+                    <p class="text-gray-500 text-sm leading-relaxed">Menganalisis keamanan website dengan mengidentifikasi celah, menilai risiko, serta menyusun rekomendasi perbaikan yang sesuai.</p>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+                    <div class="w-full h-48 bg-gray-200 rounded-xl mb-6 flex items-center justify-center text-gray-400 overflow-hidden">
+                        <i class="fa-regular fa-image text-5xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-dark">Arafillah Yusra</h3>
+                    <p class="text-primary font-semibold text-sm mb-3">Penetration Tester</p>
+                    <p class="text-gray-500 text-sm leading-relaxed">Melakukan simulasi serangan untuk menguji kerentanan sistem serta memberikan gambaran nyata terhadap potensi dampaknya.</p>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+                    <div class="w-full h-48 bg-gray-200 rounded-xl mb-6 flex items-center justify-center text-gray-400 overflow-hidden">
+                        <i class="fa-regular fa-image text-5xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-dark">Andi Nur Faizan</h3>
+                    <p class="text-primary font-semibold text-sm mb-3">Web Security Engineer</p>
+                    <p class="text-gray-500 text-sm leading-relaxed">Mengimplementasikan solusi keamanan dengan memperbaiki celah sistem dan memastikan website tetap terlindungi dari ancaman lanjutan.</p>
+                </div>
+
+                <!-- Team Member 4 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+                    <div class="w-full h-48 bg-gray-200 rounded-xl mb-6 flex items-center justify-center text-gray-400 overflow-hidden">
+                        <i class="fa-regular fa-image text-5xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-dark">Rachmat Ridho</h3>
+                    <p class="text-primary font-semibold text-sm mb-3">Client & Operations Manager</p>
+                    <p class="text-gray-500 text-sm leading-relaxed">Mengelola komunikasi dengan klien serta menyusun laporan yang mudah dipahami untuk mendukung pengambilan keputusan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Layanan Section -->
+    <section id="layanan" class="py-20 bg-white">
+        <div class="container mx-auto px-6 lg:px-12 text-center">
+            <h2 class="text-3xl font-extrabold text-dark mb-16">Solusi Keamanan untuk Website Anda</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-left mb-16">
+                <div class="p-6 border border-gray-100 rounded-2xl hover:shadow-lg transition bg-gray-50">
+                    <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4 text-dark text-xl">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">FREE INITIAL SCAN</h3>
+                    <p class="text-gray-600">Deteksi cepat terhadap potensi ancaman dan kerentanan website Anda.</p>
+                </div>
+                <div class="p-6 border border-gray-100 rounded-2xl hover:shadow-lg transition bg-gray-50">
+                    <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4 text-dark text-xl">
+                        <i class="fa-solid fa-broom"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">ISOLATED CLEANSING</h3>
+                    <p class="text-gray-600">Pembersihan website di lingkungan terpisah untuk menjaga keamanan selama proses.</p>
+                </div>
+                <div class="p-6 border border-gray-100 rounded-2xl hover:shadow-lg transition bg-gray-50">
+                    <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4 text-dark text-xl">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">HUMAN-FRIENDLY REPORT</h3>
+                    <p class="text-gray-600">Laporan keamanan yang disusun dalam bahasa sederhana dan mudah dipahami.</p>
+                </div>
+                <div class="p-6 border border-gray-100 rounded-2xl hover:shadow-lg transition bg-gray-50">
+                    <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4 text-dark text-xl">
+                        <i class="fa-solid fa-desktop"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">MONITORING & PROTECTION</h3>
+                    <p class="text-gray-600">Pemantauan berkelanjutan untuk mencegah serangan di masa depan.</p>
+                </div>
+                <div class="p-6 border border-gray-100 rounded-2xl hover:shadow-lg transition bg-gray-50 lg:col-span-2">
+                    <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4 text-dark text-xl">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">SUPPORT VIA WHATSAPP</h3>
+                    <p class="text-gray-600">Bantuan langsung yang cepat dan mudah melalui platform yang familiar.</p>
+                </div>
+            </div>
+
+            <button onclick="document.getElementById('harga').scrollIntoView()" class="btn-primary text-lg font-bold py-4 px-10 rounded-xl shadow-lg">
+                Aktivasi Sekarang
+            </button>
+            <p class="mt-4 text-sm text-gray-400 italic">*Beberapa layanan hanya berfungsi untuk klien aktivasi</p>
+        </div>
+    </section>
+
+    <!-- 5. Harga Section -->
+    <section id="harga" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6 lg:px-12 text-center">
+            <h2 class="text-3xl font-extrabold text-dark mb-4">Aktivasi untuk mendapatkan pelayanan</h2>
+            <p class="text-gray-600 mb-16 text-lg">Pilih paket Anda. Batalkan kapan saja.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Basic -->
+                <div class="bg-white rounded-3xl p-8 border border-gray-200 shadow-sm flex flex-col h-full text-left">
+                    <h3 class="text-2xl font-bold text-dark mb-6">Basic</h3>
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-start gap-3 text-gray-700">
+                            <i class="fa-solid fa-circle text-[8px] mt-2 text-dark"></i> Maintenance Website
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-700">
+                            <i class="fa-solid fa-circle text-[8px] mt-2 text-dark"></i> Laporan Keamanan
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-700">
+                            <i class="fa-solid fa-circle text-[8px] mt-2 text-dark"></i> Rekomendasi Perbaikan
+                        </li>
+                    </ul>
+                    <div class="mt-auto">
+                        <p class="text-2xl font-bold text-dark mb-6">Rp49.000<span class="text-base font-normal text-gray-500">/bulan</span></p>
+                        <button onclick="buyPackage('Basic')" class="w-full py-3 rounded-xl border-2 border-dark font-bold text-dark hover:bg-dark hover:text-white transition-colors">Beli Sekarang</button>
+                    </div>
+                </div>
+
+                <!-- Pro -->
+                <div class="bg-dark rounded-3xl p-8 border-2 border-primary shadow-xl flex flex-col h-full text-left transform md:-translate-y-4 relative">
+                    <div class="absolute -top-4 right-8 bg-primary text-dark text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest">Populer</div>
+                    <h3 class="text-2xl font-bold text-white mb-6">Pro</h3>
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-start gap-3 text-gray-300">
+                            <i class="fa-solid fa-circle text-[8px] mt-2 text-primary"></i> Maintenance Website
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-300">
+                            <i class="fa-solid fa-circle text-[8px] mt-2 text-primary"></i> Laporan Keamanan
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-300">
+                            <i class="fa-solid fa-circle text-[8px] mt-2 text-primary"></i> Rekomendasi Perbaikan
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-300">
+                            <i class="fa-solid fa-circle text-[8px] mt-2 text-primary"></i> Isolated Cleansing
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-300">
+                            <i class="fa-solid fa-circle text-[8px] mt-2 text-primary"></i> Standard Support
+                        </li>
+                    </ul>
+                    <div class="mt-auto">
+                        <p class="text-2xl font-bold text-white mb-6">Rp149.000<span class="text-base font-normal text-gray-400">/bulan</span></p>
+                        <button onclick="buyPackage('Pro')" class="w-full py-3 rounded-xl btn-primary font-bold transition-colors">Beli Sekarang</button>
+                    </div>
+                </div>
+
+                <!-- Premium -->
+                <div class="bg-white rounded-3xl p-8 border border-gray-200 shadow-sm flex flex-col h-full text-left">
+                    <h3 class="text-2xl font-bold text-dark mb-6">Premium</h3>
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-start gap-3 text-gray-700">
+                            <i class="fa-solid fa-circle text-[8px] mt-2 text-dark"></i> Maintenance Website
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-700">
+                            <i class="fa-solid fa-circle text-[8px] mt-2 text-dark"></i> Laporan Keamanan
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-700">
+                            <i class="fa-solid fa-circle text-[8px] mt-2 text-dark"></i> Rekomendasi Perbaikan
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-700">
+                            <i class="fa-solid fa-circle text-[8px] mt-2 text-dark"></i> Isolated Cleansing
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-700">
+                            <i class="fa-solid fa-circle text-[8px] mt-2 text-dark"></i> Monitoring & Protection
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-700">
+                            <i class="fa-solid fa-circle text-[8px] mt-2 text-dark"></i> Full & Prioritas Support
+                        </li>
+                    </ul>
+                    <div class="mt-auto">
+                        <p class="text-2xl font-bold text-dark mb-6">Rp299.000<span class="text-base font-normal text-gray-500">/bulan</span></p>
+                        <button onclick="buyPackage('Premium')" class="w-full py-3 rounded-xl border-2 border-dark font-bold text-dark hover:bg-dark hover:text-white transition-colors">Beli Sekarang</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Footer / Bottom CTA -->
+    <section class="bg-primary pt-16 pb-8 relative overflow-hidden">
+        <div class="container mx-auto px-6 lg:px-12 text-center relative z-10">
+            <h2 class="text-4xl md:text-5xl font-black text-dark mb-4 uppercase tracking-wide">
+                GRATIS! SCAN WEBSITE
+            </h2>
+            <p class="text-xl font-medium text-dark mb-10">Pastikan keamanan websitemu sekarang juga!</p>
+            
+            <div class="flex justify-center mb-10">
+                <div class="bg-white px-8 py-4 rounded-2xl shadow-xl transform rotate-2 inline-block">
+                    <p class="text-2xl font-black text-dark uppercase">MUDAH! VIA WHATSAPP</p>
+                    <p class="text-gray-600 font-medium">Komunikasi dengan aplikasi familiar!</p>
+                </div>
+            </div>
+
+            <button onclick="openModal()" class="bg-dark text-primary text-xl font-bold py-4 px-12 rounded-full shadow-2xl hover:scale-105 transition-transform mb-16">
+                Mulai Scan Gratis <i class="fa-solid fa-arrow-right ml-2"></i>
+            </button>
+            
+            <div class="border-t border-dark/20 pt-8 mt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-dark text-2xl"></i>
+                    <span class="text-2xl font-extrabold tracking-tight text-dark">JAGAI</span>
+                </div>
+                <div class="text-dark font-bold tracking-widest text-sm uppercase">
+                    LOKAL. AMAN. TERPERCAYA.
+                </div>
+                <div class="text-dark/70 text-sm font-medium">
+                    &copy; 2026 JAGAI. All rights reserved.
+                </div>
+            </div>
+        </div>
+        <!-- Background decorative shapes -->
+        <div class="absolute top-1/2 left-0 w-64 h-64 bg-white/20 rounded-full blur-3xl -translate-y-1/2 -translate-x-1/2"></div>
+        <div class="absolute top-1/2 right-0 w-64 h-64 bg-white/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+    </section>
+
+    <!-- Modal Scan Gratis -->
+    <div id="scanModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-gray-900/60 backdrop-blur-sm">
+        <div id="modalContent" class="bg-white rounded-2xl w-11/12 max-w-md p-8 relative shadow-2xl modal-enter">
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-dark text-2xl transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-yellow-100 text-primary rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+                    <i class="fa-solid fa-magnifying-glass-shield"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-dark mb-2">Free Initial Scan</h3>
+                <p class="text-gray-500 text-sm">Masukkan URL website Anda untuk mengecek potensi celah keamanan. 100% Gratis dan Rahasia.</p>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">URL Website</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                            <i class="fa-solid fa-link"></i>
+                        </span>
+                        <input type="url" id="webUrlInput" placeholder="https://contoh-website.com" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition">
+                    </div>
+                </div>
+
+                <button onclick="processScan()" id="scanBtn" class="w-full btn-primary font-bold py-3.5 rounded-xl flex justify-center items-center gap-2">
+                    <span>Mulai Scan</span>
+                </button>
+            </div>
+
+            <!-- Loading State (Hidden by default) -->
+            <div id="loadingState" class="hidden text-center py-6">
+                <i class="fa-solid fa-circle-notch fa-spin text-primary text-4xl mb-3"></i>
+                <p class="text-dark font-medium">Menganalisis sistem keamanan...</p>
+                <p class="text-sm text-gray-500">Mohon tunggu sekitar 1 menit.</p>
+            </div>
+
+            <!-- Result State (Hidden by default) -->
+            <div id="resultState" class="hidden text-center py-6">
+                <i class="fa-solid fa-check-circle text-green-500 text-5xl mb-3"></i>
+                <h4 class="font-bold text-lg text-dark mb-2">Scan Selesai!</h4>
+                <p class="text-sm text-gray-600 mb-4">Laporan lengkap dapat kami kirimkan. Silakan hubungi tim support kami.</p>
+                <button onclick="buyPackage('Free Scan Report')" class="btn-primary w-full py-3 rounded-xl font-bold text-sm">
+                    <i class="fa-brands fa-whatsapp mr-1"></i> Dapatkan Hasil Lengkap
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Interactivity -->
+    <script>
+        // Modal Functions
+        const modal = document.getElementById('scanModal');
+        const modalContent = document.getElementById('modalContent');
+        const inputContainer = document.querySelector('.space-y-4');
+        const loadingState = document.getElementById('loadingState');
+        const resultState = document.getElementById('resultState');
+        const webUrlInput = document.getElementById('webUrlInput');
+
+        function openModal() {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            // Reset state
+            inputContainer.style.display = 'block';
+            loadingState.classList.add('hidden');
+            resultState.classList.add('hidden');
+            webUrlInput.value = '';
+            
+            // Trigger animation
+            setTimeout(() => {
+                modalContent.classList.add('modal-enter-active');
+            }, 10);
+        }
+
+        function closeModal() {
+            modalContent.classList.remove('modal-enter-active');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        function processScan() {
+            const url = webUrlInput.value.trim();
+            if(!url) {
+                alert("Mohon masukkan URL website Anda terlebih dahulu.");
+                return;
+            }
+
+            // Hide input, show loading
+            inputContainer.style.display = 'none';
+            loadingState.classList.remove('hidden');
+
+            // Simulate 3 seconds scanning process (mocking 1 minute)
+            setTimeout(() => {
+                loadingState.classList.add('hidden');
+                resultState.classList.remove('hidden');
+            }, 3000);
+        }
+
+        // Pricing Button Action
+        function buyPackage(packageName) {
+            // Replace this number with the actual JAGAI Whatsapp number
+            const phoneNumber = "082191588225"; 
+            const message = encodeURIComponent(`Halo Tim JAGAI, saya tertarik untuk aktivasi paket layanan: *${packageName}*. Boleh minta informasi lebih lanjut?`);
+            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+        }
+
+        // Close modal when clicking outside
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Navbar Shadow on Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
